@@ -1,9 +1,16 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
+#include <SDL3_ttf/SDL_ttf.h>
+#include <SDL3_ttf/SDL_textengine.h>
 #include <stdio.h>
 #include <stdbool.h>
 
 int main (int argc, char* argv[]) {
+
+    bool setApi = false;
+
+    #ifdef __APPLE__
+        setApi = true;
 
     SDL_Window *window;
     SDL_Renderer *renderer;
@@ -16,6 +23,11 @@ int main (int argc, char* argv[]) {
         height = 800,
         width = 600,
         windowFlags = SDL_WINDOW_RESIZABLE;
+
+    if (setApi) {
+
+        windowFlags = windowFlags || SDL_WINDOW_METAL;
+    };
 
     SDL_Init(SDL_INIT_VIDEO);
 
