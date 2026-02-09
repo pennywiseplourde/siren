@@ -1,16 +1,17 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
-#include <SDL3_ttf/SDL_ttf.h>
-#include <SDL3_ttf/SDL_textengine.h>
+#include <SDL3_image/SDL_image.h>
+#include <string.h>
 #include <stdio.h>
 #include <stdbool.h>
 
+/*
+
+fuck you
+
+*/
+
 int main (int argc, char* argv[]) {
-
-    bool setApi = false;
-
-    #ifdef __APPLE__
-        setApi = true;
 
     SDL_Window *window;
     SDL_Renderer *renderer;
@@ -22,12 +23,11 @@ int main (int argc, char* argv[]) {
     int 
         height = 800,
         width = 600,
-        windowFlags = SDL_WINDOW_RESIZABLE;
+        windowFlags = SDL_WINDOW_RESIZABLE | SDL_WINDOW_BORDERLESS;
 
-    if (setApi) {
-
-        windowFlags = windowFlags || SDL_WINDOW_METAL;
-    };
+    #ifdef __APPLE__
+        windowFlags |= SDL_WINDOW_METAL;
+    #endif
 
     SDL_Init(SDL_INIT_VIDEO);
 
@@ -54,7 +54,7 @@ int main (int argc, char* argv[]) {
         NULL
     );
 
-    bitmapSurface = SDL_LoadBMP("images/dan-the.bmp");
+    bitmapSurface = SDL_LoadBMP("src/images/dan-the.bmp");
     bitmapTex = SDL_CreateTextureFromSurface(renderer, bitmapSurface);
     SDL_DestroySurface(bitmapSurface);
 
