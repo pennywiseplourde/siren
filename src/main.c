@@ -1,41 +1,36 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
-#include <SDL3_image/SDL_image.h>
+#include <INIH/ini.h>
+#include <ARCH/config.h> // me personal header fer gittin' settin's
 #include <string.h>
 #include <stdio.h>
 #include <stdbool.h>
 
-/*
+appConfig config; // Declared here so it's global
 
-fuck you
-
-*/
+int getConfigWindowFlags(); // Function to compute the flags for the main window
 
 int main (int argc, char* argv[]) {
+
+    if (load_config("config.ini", &config) < 0) { // Check that config.ini is loaded
+        printf("Failed to load config.ini");
+        return 1;
+    }
 
     SDL_Window *window;
     SDL_Renderer *renderer;
     SDL_Texture *bitmapTex;
     SDL_Surface *bitmapSurface;
 
-    bool done = false;
+    bool done = false; // Declaring boolean for the main loop
 
-    int 
-        height = 800,
-        width = 600,
-        windowFlags = SDL_WINDOW_RESIZABLE | SDL_WINDOW_BORDERLESS;
+    SDL_Init(SDL_INIT_VIDEO); // Initialize SDL Subsystems
 
-    #ifdef __APPLE__
-        windowFlags |= SDL_WINDOW_METAL;
-    #endif
-
-    SDL_Init(SDL_INIT_VIDEO);
-
-    window = SDL_CreateWindow(
-        "le epic window",
-        height,
-        width,
-        windowFlags
+    window = SDL_CreateWindow( // Create main window
+        config.mainWindowTitle,
+        config.mainWindowWidth,
+        config.mainWindowHeight,
+        getConfigWindowFlags()
     );
 
     if (window == NULL) {
@@ -93,4 +88,13 @@ int main (int argc, char* argv[]) {
 
     return 0;
 
+}
+
+int getConfigWindowFlags() {
+
+    int windowFlags;
+    windowFlags = config.mainWindowFullscreen ? SDL_WINDOW_FULLSCREEN : 0; // Checks if config wants a fullscreen window
+    windowFlags |= config.mainWindowBorderless ? SDL_WINDOW_BORDERLESS : 0; // Checks if config wants a borderless window
+
+    return windowFlags;
 }
